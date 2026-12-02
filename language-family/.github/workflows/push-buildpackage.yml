@@ -73,7 +73,7 @@ jobs:
         echo "push_to_gcr=${push_to_gcr}" >> "$GITHUB_OUTPUT"
 
     - name: Install yj and crane
-      uses: buildpacks/github-actions/setup-tools@50b58314ff7858c48496a3fee25308c8a18eae79 # v6.2.3
+      uses: buildpacks/github-actions/setup-tools@7078125d8e32d4e192e8d06eefc2fc3a76eb16ad # v6.2.5
 
     - name: Validate version
       env:
