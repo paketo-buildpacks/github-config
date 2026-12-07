@@ -23,8 +23,11 @@ runs:
   using: 'composite'
   steps:
 
+  # Use the tool versions pinned next to this action: a repository's copy can lag behind.
   - name: Setup Tools
     uses: paketo-buildpacks/github-config/actions/tools/setup@main
+    with:
+      tools-config: ${{ github.action_path }}/../../../implementation/scripts/.util/tools.json
 
   - name: Back Up buildpack.toml
     shell: bash
