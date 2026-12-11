@@ -30,11 +30,14 @@ runs:
   - name: Check For Auto-labelable Changes
     id: changes
     shell: bash
+    env:
+      HEAD_REF: ${{ github.event.pull_request.head.ref }}
     run: |
       if [[ "${{ steps.auth.outputs.status }}" == "true" ]]; then
         ${{ github.action_path }}/check-files-changed.sh --repo "${{ github.repository }}" \
         --number "${{ github.event.number }}" \
         --author "${{ github.event.pull_request.user.login }}" \
+        --branch "${HEAD_REF}" \
         --patchfiles "${GITHUB_WORKSPACE}/.github/.patch_files"
       fi
   - name: Clear Semver Label
