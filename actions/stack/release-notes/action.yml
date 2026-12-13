@@ -37,6 +37,9 @@ inputs:
   patched_usns:
     description: 'JSON array of objects "{ name: USN name, url: USN URL, description: USN description}"'
     required: false
+  patched_usns_filepath:
+    description: 'Similar to patched_usns, but instead of pointing into a variable, it points to a file'
+    required: false
   supports_usns:
     description: 'Boolean whether the release notes should support/show USNs'
     required: false
@@ -61,6 +64,8 @@ runs:
   - "${{ inputs.run_cve_report }}"
   - "--patched-usns"
   - "${{ inputs.patched_usns }}"
+  - "--patched-usns-filepath"
+  - "${{ inputs.patched_usns_filepath }}"
   - "--build-added"
   - "${{ inputs.build_packages_added }}"
   - "--build-modified"
