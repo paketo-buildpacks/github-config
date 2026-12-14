@@ -892,8 +892,7 @@ jobs:
       id: get-usns
       if: ${{ needs.preparation.outputs.polling_type == 'usn' }}
       run: |
-        usns=$(cat "patched-usns/${{ matrix.arch.name }}-${{ matrix.stacks.name }}-${{ env.PATCHED_USNS_FILENAME }}" | jq -c )
-        echo "usns=$usns" >> "$GITHUB_OUTPUT"
+        echo "usns_path=/github/workspace/patched-usns/${{ matrix.arch.name }}-${{ matrix.stacks.name }}-${{ env.PATCHED_USNS_FILENAME }}" >> "$GITHUB_OUTPUT"
 
     - name: Get Repository Name
       id: repo_name
@@ -960,7 +959,7 @@ jobs:
         run_packages_modified: "/github/workspace/${{ env.RUN_DIFF_MODIFIED_FILENAME }}"
         run_packages_removed_with_force: "/github/workspace/${{ env.RUN_DIFF_REMOVED_FILENAME }}"
         supports_usns: ${{ needs.preparation.outputs.support_usns }}
-        patched_usns: ${{ steps.get-usns.outputs.usns }}
+        patched_usns_filepath: ${{ steps.get-usns.outputs.usns_path }}
         release_body_file: "${{ matrix.arch.name }}-${{ matrix.stacks.name }}-release-notes.md"
 
     - name: Upload ${{ matrix.arch.name }} release notes file for stack ${{ matrix.stacks.name }}

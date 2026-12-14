@@ -49,6 +49,7 @@ func main() {
 		RunPackagesModifiedJSON   string
 		RunPackagesRemovedJSON    string
 		PatchedJSON               string
+		PatchedJSONFilepath       string
 		SupportsUsns              string
 		ReceiptsShowLimit         string
 		ReleaseBodyFile           string
@@ -59,6 +60,7 @@ func main() {
 	flag.StringVar(&config.BuildCveReport, "build-cve-report", "", "CVE scan report path of build image in markdown format")
 	flag.StringVar(&config.RunCveReport, "run-cve-report", "", "CVE scan report path of run image in markdown format")
 	flag.StringVar(&config.PatchedJSON, "patched-usns", "", "JSON Array of patched USNs")
+	flag.StringVar(&config.PatchedJSONFilepath, "patched-usns-filepath", "", "Filepath that points to the JSON array of patched USNs")
 	flag.StringVar(&config.SupportsUsns, "supports-usns", "", "Boolean variable to show patched USNs in release notes")
 	flag.StringVar(&config.BuildPackagesAddedJSON, "build-added", "", "Path to diff file of packages added to build image")
 	flag.StringVar(&config.BuildPackagesModifiedJSON, "build-modified", "", "Path to diff file of packages modified in build image")
@@ -131,6 +133,23 @@ func main() {
 	err = json.Unmarshal([]byte(fixEmptyArray(config.PatchedJSON)), &contents.PatchedArray)
 	if err != nil {
 		log.Fatalf("failed unmarshalling patched USNs: %s", err.Error())
+	}
+
+	if config.PatchedJSONFilepath != "" {
+		patchedJSONFilepath, err := filepath.Abs(config.PatchedJSONFilepath)
+		if err != nil {
+			log.Fatalf("Failed to create absolute path for %s", config.PatchedJSONFilepath)
+		}
+
+		patchedUSNsFile, err := os.ReadFile(patchedJSONFilepath)
+		if err != nil {
+			log.Fatalf("failed reading patched USNs file: %s", err.Error())
+		}
+
+		err = json.Unmarshal([]byte(fixEmptyArray(string(patchedUSNsFile))), &contents.PatchedArray)
+		if err != nil {
+			log.Fatalf("failed unmarshalling patched USNs: %s", err.Error())
+		}
 	}
 
 	if config.SupportsUsns == "" {
