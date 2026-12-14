@@ -39,7 +39,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Go
-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           # hashFiles returns empty string if file does not exist
           go-version-file: ${{ hashFiles('dependency/retrieval/go.mod') != '' && 'dependency/retrieval/go.mod' || 'go.mod' }}
@@ -85,10 +85,11 @@ jobs:
           shopt -s inherit_errexit
 
           has_warnings="false"
-          if grep -iqE "warning|error" /tmp/retrieve-output.log; then
+          warnerr=$(grep -iE "warning|error" /tmp/retrieve-output.log | grep -v "go: downloading" || true)
+          if [ -n "$warnerr" ]; then
             has_warnings="true"
             echo "Warnings or errors detected in retrieve output:"
-            grep -iE "warning|error" /tmp/retrieve-output.log || true
+            echo "$warnerr"
           fi
           echo "has-warnings=${has_warnings}" >> "$GITHUB_OUTPUT"
 
@@ -256,7 +257,7 @@ jobs:
           echo "checksum-file=$(basename ./*.tgz.checksum)" >> "$GITHUB_OUTPUT"
 
       - name: Configure AWS Credentials
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           aws-access-key-id: ${{ secrets.AWS_S3_DEPENDENCIES_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.AWS_S3_DEPENDENCIES_SECRET_ACCESS_KEY }}
