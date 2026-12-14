@@ -4,11 +4,16 @@ This repository contains config files common to implementation and language-fami
 CNBs.
 
 Implementation repositories that package a combined buildpack plus one buildpack
-per component (for example `jvm-vendors` and `build-tools`) opt into the
+per component (for example `jvm-vendors` and `jvm-build-tools`) opt into the
 additional behavior by providing a `multi-implementation.json` at the repository
 root. It describes the combined buildpack, its components, the image names, and
 the `libpak-tools` command used to package them. Repositories without that file
 keep the standard single-buildpack behavior.
+
+A component can set `"major-offset"` to be versioned apart from the release: with
+`"major-offset": 12`, release `1.2.3` packages and publishes that component as
+`13.2.3`. This lets a component continue the version line of the buildpack it
+replaces.
 
 ## Rules
 
