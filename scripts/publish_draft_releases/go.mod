@@ -2,12 +2,12 @@ module github.com/paketo-buildpacks/github-config/scripts/publish-draft-releases
 
 go 1.21
 
-toolchain go1.27.1
+toolchain go1.27.4
 
 require (
 	github.com/Masterminds/semver/v3 v3.5.0
 	github.com/fatih/color v1.18.0
-	github.com/spf13/pflag v1.0.10
+	github.com/spf13/pflag v1.1.0
 )
 
 require (
