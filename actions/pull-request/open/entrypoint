@@ -54,6 +54,18 @@ function main() {
 
   if [[ "${count}" != "0" ]]; then
     echo "PR already exists, updated with new commit."
+    if [[ -n "${label:-}" ]]; then
+      # A PR opened without a label, or with a lower semver bump, must not keep a stale one.
+      local args=(--add-label "${label}")
+      if [[ "${label}" == semver:* ]]; then
+        for other in semver:major semver:minor semver:patch; do
+          if [[ "${other}" != "${label}" ]]; then
+            args+=(--remove-label "${other}")
+          fi
+        done
+      fi
+      with_backoff gh pr edit "${branch}" --repo "${GITHUB_REPOSITORY}" "${args[@]}"
+    fi
     exit 0
   fi
 
