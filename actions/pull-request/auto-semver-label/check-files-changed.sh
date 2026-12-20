@@ -3,7 +3,7 @@ set -euo pipefail
 shopt -s inherit_errexit
 
 function main() {
-  local repo number author patchfiles
+  local repo number author branch patchfiles
 
   while [ "${#}" != 0 ]; do
     case "${1}" in
@@ -19,6 +19,11 @@ function main() {
 
       --author)
         author="${2}"
+        shift 2
+        ;;
+
+      --branch)
+        branch="${2}"
         shift 2
         ;;
 
@@ -39,6 +44,13 @@ function main() {
 
   if [[ "${author}" == "dependabot[bot]" ]]; then
     echo "PR author is dependabot. Labeling as patch."
+    echo "label=patch" >> "$GITHUB_OUTPUT"
+    exit 0
+  fi
+
+  # A sync can add a shared file that the allowlist on main does not list yet.
+  if [[ "${author}" == "paketo-bot" && "${branch:-}" == "automation/github-config/update" ]]; then
+    echo "PR is a github-config sync. Labeling as patch."
     echo "label=patch" >> "$GITHUB_OUTPUT"
     exit 0
   fi
